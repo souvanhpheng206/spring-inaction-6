@@ -1,41 +1,23 @@
+﻿# SCRUM-2 H2 console configuration
+server:
+  port: 8090
 spring:
-  security:
-    user:
-      name: buzz
-      password: infinity
-  data:
-    rest:
-      base-path: /data-api
   datasource:
     generate-unique-name: false
     name: tacocloud
-
-taco:
-  orders:
-    pageSize: 10
-
-
-  discount:
-    codes:
-      abcdef: 10
-
-#logging:
-#  level:
-#    org.springframework.data.rest: debug
-
-
-
----
-spring:
-  config:
-    activate:
-      on-profile: prod
-
-  datasource:
-    url: jdbc:mysql://localhost/tacocloud
-    username: tacouser
-    password: tacopassword
-
+    url: jdbc:h2:mem:tacocloud
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
 logging:
   level:
-    tacos: WARN
+    root: INFO
+    tacos: INFO
+    "[org.springframework.security]": INFO
+    "[org.springframework.web]": INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/taco-cloud.log
